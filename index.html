@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Arquitectura de Aplicaciones Móviles</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --text-color: #333;
+            --sidebar-width: 250px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-nav {
+            padding: 20px;
+        }
+        
+        .sidebar-nav ul {
+            list-style: none;
+        }
+        
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-nav a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        /* Main content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .section h3 {
+            color: var(--dark-color);
+            margin: 15px 0 10px;
+        }
+        
+        .section p {
+            margin-bottom: 15px;
+        }
+        
+        .section ul, .section ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .section li {
+            margin-bottom: 8px;
+        }
+        
+        .arch-diagram {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .comparison-table th {
+            background-color: var(--light-color);
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .keyword {
+            color: #f92672;
+        }
+        
+        .comment {
+            color: #75715e;
+        }
+        
+        .string {
+            color: #a6e22e;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: var(--dark-color);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Arquitectura Móvil</h1>
+                <p>Wiki de referencia</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#introduccion" class="active">Introducción</a></li>
+                    <li><a href="#modelos-arquitectonicos">Modelos Arquitectónicos</a></li>
+                    <li><a href="#servicios-nube">Integración con Servicios en la Nube</a></li>
+                    <li><a href="#almacenamiento">Almacenamiento Local y Sincronización</a></li>
+                    <li><a href="#escalabilidad">Escalabilidad y Microservicios</a></li>
+                    <li><a href="#retos">Retos con Tecnologías Emergentes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <section id="introduccion" class="section">
+                <h2>Introducción a la Arquitectura de Aplicaciones Móviles</h2>
+                <p>La arquitectura de aplicaciones móviles se refiere a las estructuras y patrones de diseño que organizan los componentes de software para construir aplicaciones eficientes, mantenibles y escalables. Una buena arquitectura es crucial para el éxito a largo plazo de cualquier aplicación móvil.</p>
+                <p>En esta wiki, exploraremos los principales conceptos, patrones y mejores prácticas en el diseño de arquitecturas para aplicaciones móviles modernas.</p>
+            </section>
+
+            <section id="modelos-arquitectonicos" class="section">
+                <h2>Modelos Arquitectónicos Comunes</h2>
+                
+                <h3>MVC (Model-View-Controller)</h3>
+                <p>MVC separa la aplicación en tres componentes principales:</p>
+                <ul>
+                    <li><strong>Modelo:</strong> Gestiona los datos y la lógica de negocio</li>
+                    <li><strong>Vista:</strong> Presenta la interfaz de usuario y muestra los datos</li>
+                    <li><strong>Controlador:</strong> Maneja la entrada del usuario y actualiza el Modelo y la Vista</li>
+                </ul>
+                <div class="arch-diagram">
+                    <strong>Flujo de MVC:</strong> Usuario → Controlador → Modelo → Vista → Usuario
+                </div>
+                
+                <h3>MVP (Model-View-Presenter)</h3>
+                <p>MVP es una evolución de MVC donde:</p>
+                <ul>
+                    <li>El Presenter actúa como intermediario entre la Vista y el Modelo</li>
+                    <li>La Vista es más pasiva y delega las acciones al Presenter</li>
+                    <li>Mayor separación de concerns y más fácil para testing</li>
+                </ul>
+                
+                <h3>MVVM (Model-View-ViewModel)</h3>
+                <p>MVVM se popularizó con frameworks como Android Jetpack y Xamarin:</p>
+                <ul>
+                    <li>ViewModel expone datos y comandos para la Vista</li>
+                    <li>Enlace de datos bidireccional automático (data binding)</li>
+                    <li>Mejor separación entre la lógica de presentación y la interfaz de usuario</li>
+                </ul>
+                
+                <h3>Clean Architecture</h3>
+                <p>Propuesta por Robert C. Martin, se centra en:</p>
+                <ul>
+                    <li>Independencia de frameworks, UI, base de datos y agentes externos</li>
+                    <li>División en capas concéntricas (Entities, Use Cases, Interface Adapters, Frameworks)</li>
+                    <li>La regla de dependencia: las dependencias solo apuntan hacia adentro</li>
+                </ul>
+                
+                <table class="comparison-table">
+                    <tr>
+                        <th>Patrón</th>
+                        <th>Ventajas</th>
+                        <th>Desventajas</th>
+                    </tr>
+                    <tr>
+                        <td>MVC</td>
+                        <td>Ampliamente conocido, separación básica de responsabilidades</td>
+                        <td>Puede generar controladores demasiado grandes (Massive View Controller)</td>
+                    </tr>
+                    <tr>
+                        <td>MVP</td>
+                        <td>Mejor testabilidad, vista más pasiva y desacoplada</td>
+                        <td>Requiere más código boilerplate para conectar componentes</td>
+                    </tr>
+                    <tr>
+                        <td>MVVM</td>
+                        <td>Data binding reduce código boilerplate, buena separación</td>
+                        <td>Curva de aprendizaje, debugging más complejo con data binding</td>
+                    </tr>
+                    <tr>
+                        <td>Clean Architecture</td>
+                        <td>Máxima independencia, fácil testing, mantenibilidad a largo plazo</td>
+                        <td>Mayor complejidad inicial, sobreingeniería para proyectos pequeños</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="servicios-nube" class="section">
+                <h2>Integración con Servicios en la Nube</h2>
+                <p>Las aplicaciones móviles modernas dependen en gran medida de servicios en la nube para diversas funcionalidades:</p>
+                
+                <h3>APIs RESTful y GraphQL</h3>
+                <p>La mayoría de las apps móviles se comunican con servidores backend a través de APIs:</p>
+                <ul>
+                    <li><strong>REST:</strong> Arquitectura basada en HTTP, stateless, recursos bien definidos</li>
+                    <li><strong>GraphQL:</strong> Lenguaje de consulta que permite solicitar datos específicos, reduciendo sobre-fetching</li>
+                </ul>
+                
+                <h3>Autenticación y Autorización</h3>
+                <p>Mecanismos comunes para gestionar usuarios:</p>
+                <ul>
+                    <li>OAuth 2.0 y OpenID Connect para autenticación delegada</li>
+                    <li>JWT (JSON Web Tokens) para tokens de acceso stateless</li>
+                    <li>Servicios como Firebase Auth, AWS Cognito, Auth0</li>
+                </ul>
+                
+                <h3>Serverless y BaaS (Backend as a Service)</h3>
+                <p>Plataformas que simplifican el desarrollo backend:</p>
+                <ul>
+                    <li>Firebase, AWS Amplify, Azure Mobile Apps</li>
+                    <li>Proveen autenticación, bases de datos, almacenamiento, funciones serverless</li>
+                    <li>Reducen la necesidad de gestionar infraestructura backend</li>
+                </ul>
+                
+                <h3>Consideraciones de Implementación</h3>
+                <ul>
+                    <li>Manejo de estados de conexión (online/offline)</li>
+                    <li>Gestión de tiempos de espera y reintentos</li>
+                    <li>Seguridad en las comunicaciones (HTTPS, certificate pinning)</li>
+                    <li>Optimización del consumo de batería y datos</li>
+                </ul>
+            </section>
+
+            <section id="almacenamiento" class="section">
+                <h2>Almacenamiento Local y Sincronización con la Nube</h2>
+                
+                <h3>Opciones de Almacenamiento Local</h3>
+                <ul>
+                    <li><strong>Shared Preferences/UserDefaults:</strong> Para pequeños valores clave-valor</li>
+                    <li><strong>Bases de datos locales:</strong> SQLite, Room (Android), Core Data (iOS), Realm</li>
+                    <li><strong>Almacenamiento de archivos:</strong> En sistema de archivos del dispositivo</li>
+                    <li><strong>Almacenamiento en caché:</strong> Para datos temporales e imágenes</li>
+                </ul>
+                
+                <h3>Estrategias de Sincronización</h3>
+                <p>Mantener los datos consistentes entre el dispositivo y la nube:</p>
+                <ul>
+                    <li><strong>Sincronización periódica:</strong> A intervalos regulares</li>
+                    <li><strong>Sincronización basada en eventos:</strong> Cuando ocurren cambios</li>
+                    <li><strong>Sincronización manual:</strong> Iniciada por el usuario</li>
+                </ul>
+                
+                <h3>Patrones para Operaciones Offline</h3>
+                <ul>
+                    <li>Colas de operaciones pendientes para cuando se recupera la conexión</li>
+                    <li>Resolución de conflictos (timestamp, last-write-wins, operacional transformation)</li>
+                    <li>Indicadores visuales de estado de conexión y sincronización</li>
+                </ul>
+                
+                <h3>Ejemplo de Código para Sincronización</h3>
+                <div class="code-block">
+                    <span class="comment">// Pseudocódigo para estrategia de sincronización</span><br>
+                    <span class="keyword">fun</span> <span class="string">sincronizarDatos</span>() {<br>
+                    &nbsp;&nbsp;<span class="keyword">if</span> (hayConexion()) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;subirCambiosPendientes()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;descargarNuevosDatos()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;actualizarUI()<br>
+                    &nbsp;&nbsp;} <span class="keyword">else</span> {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;guardarEnColaLocal()<br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+            </section>
+
+            <section id="escalabilidad" class="section">
+                <h2>Escalabilidad y Microservicios en Aplicaciones Móviles Modernas</h2>
+                
+                <h3>Arquitectura de Microservicios</h3>
+                <p>En contraste con las arquitecturas monolíticas, los microservicios:</p>
+                <ul>
+                    <li>Dividen la aplicación en servicios pequeños e independientes</li>
+                    <li>Cada servicio tiene su propia base de datos y lógica de negocio</li>
+                    <li>Se comunican mediante APIs ligeras (REST, gRPC)</li>
+                </ul>
+                
+                <h3>Ventajas para Aplicaciones Móviles</h3>
+                <ul>
+                    <li>Escalabilidad independiente de cada servicio según demanda</li>
+                    <li>Despliegue continuo sin afectar todo el sistema</li>
+                    <li>Permite usar diferentes tecnologías para diferentes servicios</li>
+                    <li>Mayor tolerancia a fallos (aislamiento de errores)</li>
+                </ul>
+                
+                <h3>Consideraciones de Implementación</h3>
+                <ul>
+                    <li>Diseño de APIs consistentes y versionadas</li>
+                    <li>Manejo de latencia en comunicaciones entre servicios</li>
+                    <li>Patrones como API Gateway para simplificar clientes móviles</li>
+                    <li>Monitorización y logging distribuido</li>
+                </ul>
+                
+                <h3>Escalabilidad del Cliente Móvil</h3>
+                <p>Además del backend, la aplicación móvil itself debe ser escalable:</p>
+                <ul>
+                    <li>Arquitectura modular con separación clara de componentes</li>
+                    <li>Lazy loading de recursos y funcionalidades</li>
+                    <li>Manejo eficiente de memoria y recursos del dispositivo</li>
+                </ul>
+            </section>
+
+            <section id="retos" class="section">
+                <h2>Retos Arquitectónicos con Tecnologías Emergentes</h2>
+                
+                <h3>Inteligencia Artificial (IA) e Integración de ML</h3>
+                <p>Incorporar modelos de machine learning presenta desafíos:</p>
+                <ul>
+                    <li>Ejecución local vs. en la nube: equilibrio entre privacidad, latencia y capacidades del dispositivo</li>
+                    <li>Tamaño de los modelos y actualizaciones over-the-air</li>
+                    <li>Consumo de batería y recursos computacionales</li>
+                </ul>
+                
+                <h3>Internet de las Cosas (IoT)</h3>
+                <p>Conectar aplicaciones móviles con dispositivos IoT:</p>
+                <ul>
+                    <li>Comunicación mediante Bluetooth Low Energy, WiFi directo, etc.</li>
+                    <li>Manejo de conexiones intermitentes y dispositivos con recursos limitados</li>
+                    <li>Seguridad en la comunicación dispositivo-móvil-nube</li>
+                </ul>
+                
+                <h3>Realidad Aumentada (AR)</h3>
+                <p>Desafíos específicos de aplicaciones con AR:</p>
+                <ul>
+                    <li>Procesamiento intensivo de imágenes y sensores en tiempo real</li>
+                    <li>Integración con frameworks AR (ARKit, ARCore)</li>
+                    <li>Sincronización de contenido virtual con el mundo real</li>
+                    <li>Optimización de rendimiento para evitar calor y consumo excesivo de batería</li>
+                </ul>
+                
+                <h3>5G y Edge Computing</h3>
+                <p>Nuevas oportunidades y desafíos con estas tecnologías:</p>
+                <ul>
+                    <li>Menor latencia permite nuevas experiencias en tiempo real</li>
+                    <li>Posibilidad de descargar más procesamiento a la nube/edge</li>
+                    <li>Nuevos patrones arquitectónicos para aprovechar estas capacidades</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Wiki sobre Arquitectura de Aplicaciones Móviles - Contenido con fines educativos</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active class
+                    document.querySelectorAll('.sidebar-nav a').forEach(a => {
+                        a.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Update active link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.sidebar-nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + currentSection) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
