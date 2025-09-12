@@ -178,6 +178,207 @@
             color: white;
         }
         
+        /* Podcast Section */
+        .podcast-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .podcast-section h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .podcast-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .podcast-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .podcast-item.active {
+            background: var(--secondary-color);
+        }
+        
+        .podcast-item h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .podcast-item p {
+            font-size: 0.8rem;
+            color: #ccc;
+            margin-bottom: 0;
+        }
+        
+        /* Audio Player */
+        .audio-player {
+            position: fixed;
+            bottom: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            background: var(--dark-color);
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .player-controls {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .player-btn {
+            background: var(--secondary-color);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .player-btn:hover {
+            background: #2980b9;
+        }
+        
+        .player-info {
+            flex: 3;
+            color: white;
+        }
+        
+        .player-info h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .player-info p {
+            font-size: 0.8rem;
+            color: #ccc;
+            margin-bottom: 0;
+        }
+        
+        .progress-bar {
+            flex: 5;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 0 15px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--secondary-color);
+            border-radius: 5px;
+            width: 0%;
+        }
+        
+        .time {
+            color: white;
+            font-size: 0.8rem;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            margin-left: 15px;
+        }
+        
+        .volume-icon {
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .volume-slider {
+            width: 80px;
+        }
+        
+        /* Anexos Section */
+        .anexos-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .anexo-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .anexo-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .anexo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .anexo-content {
+            flex: 1;
+        }
+        
+        .anexo-content h4 {
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .anexo-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        .anexo-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .anexo-link:hover {
+            background: #2980b9;
+        }
+        
         /* Responsive */
         @media (max-width: 768px) {
             .container {
@@ -192,6 +393,17 @@
             
             .main-content {
                 margin-left: 0;
+            }
+            
+            .audio-player {
+                left: 0;
+                flex-wrap: wrap;
+            }
+            
+            .player-info {
+                order: -1;
+                width: 100%;
+                margin-bottom: 10px;
             }
         }
     </style>
@@ -212,8 +424,19 @@
                     <li><a href="#almacenamiento">Almacenamiento Local y Sincronización</a></li>
                     <li><a href="#escalabilidad">Escalabilidad y Microservicios</a></li>
                     <li><a href="#retos">Retos con Tecnologías Emergentes</a></li>
+                    <li><a href="#anexos">Anexos</a></li>
                 </ul>
             </nav>
+
+            <!-- Podcast Section in Sidebar -->
+            <div class="podcast-section">
+                <h3>Podcast Destacado</h3>
+                
+                <div class="podcast-item active" data-audio="Podcast.mp3" data-title="Secretos de la Arquitectura Móvil" data-desc="Un análisis profundo de las mejores prácticas">
+                    <h4>Secretos de la Arquitectura Móvil</h4>
+                    <p>14:50 min · Análisis de mejores prácticas</p>
+                </div>
+            </div>
         </aside>
 
         <!-- Main content -->
@@ -261,34 +484,6 @@
                     <li>División en capas concéntricas (Entities, Use Cases, Interface Adapters, Frameworks)</li>
                     <li>La regla de dependencia: las dependencias solo apuntan hacia adentro</li>
                 </ul>
-                
-                <table class="comparison-table">
-                    <tr>
-                        <th>Patrón</th>
-                        <th>Ventajas</th>
-                        <th>Desventajas</th>
-                    </tr>
-                    <tr>
-                        <td>MVC</td>
-                        <td>Ampliamente conocido, separación básica de responsabilidades</td>
-                        <td>Puede generar controladores demasiado grandes (Massive View Controller)</td>
-                    </tr>
-                    <tr>
-                        <td>MVP</td>
-                        <td>Mejor testabilidad, vista más pasiva y desacoplada</td>
-                        <td>Requiere más código boilerplate para conectar componentes</td>
-                    </tr>
-                    <tr>
-                        <td>MVVM</td>
-                        <td>Data binding reduce código boilerplate, buena separación</td>
-                        <td>Curva de aprendizaje, debugging más complejo con data binding</td>
-                    </tr>
-                    <tr>
-                        <td>Clean Architecture</td>
-                        <td>Máxima independencia, fácil testing, mantenibilidad a largo plazo</td>
-                        <td>Mayor complejidad inicial, sobreingeniería para proyectos pequeños</td>
-                    </tr>
-                </table>
             </section>
 
             <section id="servicios-nube" class="section">
@@ -308,22 +503,6 @@
                     <li>OAuth 2.0 y OpenID Connect para autenticación delegada</li>
                     <li>JWT (JSON Web Tokens) para tokens de acceso stateless</li>
                     <li>Servicios como Firebase Auth, AWS Cognito, Auth0</li>
-                </ul>
-                
-                <h3>Serverless y BaaS (Backend as a Service)</h3>
-                <p>Plataformas que simplifican el desarrollo backend:</p>
-                <ul>
-                    <li>Firebase, AWS Amplify, Azure Mobile Apps</li>
-                    <li>Proveen autenticación, bases de datos, almacenamiento, funciones serverless</li>
-                    <li>Reducen la necesidad de gestionar infraestructura backend</li>
-                </ul>
-                
-                <h3>Consideraciones de Implementación</h3>
-                <ul>
-                    <li>Manejo de estados de conexión (online/offline)</li>
-                    <li>Gestión de tiempos de espera y reintentos</li>
-                    <li>Seguridad en las comunicaciones (HTTPS, certificate pinning)</li>
-                    <li>Optimización del consumo de batería y datos</li>
                 </ul>
             </section>
 
@@ -345,31 +524,11 @@
                     <li><strong>Sincronización basada en eventos:</strong> Cuando ocurren cambios</li>
                     <li><strong>Sincronización manual:</strong> Iniciada por el usuario</li>
                 </ul>
-                
-                <h3>Patrones para Operaciones Offline</h3>
-                <ul>
-                    <li>Colas de operaciones pendientes para cuando se recupera la conexión</li>
-                    <li>Resolución de conflictos (timestamp, last-write-wins, operacional transformation)</li>
-                    <li>Indicadores visuales de estado de conexión y sincronización</li>
-                </ul>
-                
-                <h3>Ejemplo de Código para Sincronización</h3>
-                <div class="code-block">
-                    <span class="comment">// Pseudocódigo para estrategia de sincronización</span><br>
-                    <span class="keyword">fun</span> <span class="string">sincronizarDatos</span>() {<br>
-                    &nbsp;&nbsp;<span class="keyword">if</span> (hayConexion()) {<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;subirCambiosPendientes()<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;descargarNuevosDatos()<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;actualizarUI()<br>
-                    &nbsp;&nbsp;} <span class="keyword">else</span> {<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;guardarEnColaLocal()<br>
-                    &nbsp;&nbsp;}<br>
-                    }
-                </div>
             </section>
 
             <section id="escalabilidad" class="section">
-                <h2>Escalabilidad y Microservicios en Aplicaciones Móviles Modernas</h2>
+                <h2>Escalabilidad y Microservicios</h2>
+                <p>Las aplicaciones móviles modernas necesitan arquitecturas escalables que puedan crecer con la demanda del usuario.</p>
                 
                 <h3>Arquitectura de Microservicios</h3>
                 <p>En contraste con las arquitecturas monolíticas, los microservicios:</p>
@@ -378,69 +537,70 @@
                     <li>Cada servicio tiene su propia base de datos y lógica de negocio</li>
                     <li>Se comunican mediante APIs ligeras (REST, gRPC)</li>
                 </ul>
-                
-                <h3>Ventajas para Aplicaciones Móviles</h3>
-                <ul>
-                    <li>Escalabilidad independiente de cada servicio según demanda</li>
-                    <li>Despliegue continuo sin afectar todo el sistema</li>
-                    <li>Permite usar diferentes tecnologías para diferentes servicios</li>
-                    <li>Mayor tolerancia a fallos (aislamiento de errores)</li>
-                </ul>
-                
-                <h3>Consideraciones de Implementación</h3>
-                <ul>
-                    <li>Diseño de APIs consistentes y versionadas</li>
-                    <li>Manejo de latencia en comunicaciones entre servicios</li>
-                    <li>Patrones como API Gateway para simplificar clientes móviles</li>
-                    <li>Monitorización y logging distribuido</li>
-                </ul>
-                
-                <h3>Escalabilidad del Cliente Móvil</h3>
-                <p>Además del backend, la aplicación móvil itself debe ser escalable:</p>
-                <ul>
-                    <li>Arquitectura modular con separación clara de componentes</li>
-                    <li>Lazy loading de recursos y funcionalidades</li>
-                    <li>Manejo eficiente de memoria y recursos del dispositivo</li>
-                </ul>
             </section>
 
             <section id="retos" class="section">
-                <h2>Retos Arquitectónicos con Tecnologías Emergentes</h2>
+                <h2>Retos con Tecnologías Emergentes</h2>
+                <p>La integración de tecnologías emergentes presenta nuevos desafíos arquitectónicos:</p>
                 
-                <h3>Inteligencia Artificial (IA) e Integración de ML</h3>
+                <h3>Inteligencia Artificial (IA)</h3>
                 <p>Incorporar modelos de machine learning presenta desafíos:</p>
                 <ul>
                     <li>Ejecución local vs. en la nube: equilibrio entre privacidad, latencia y capacidades del dispositivo</li>
                     <li>Tamaño de los modelos y actualizaciones over-the-air</li>
                     <li>Consumo de batería y recursos computacionales</li>
                 </ul>
+            </section>
+
+            <section id="anexos" class="section">
+                <h2>Anexos y Recursos Adicionales</h2>
+                <p>En esta sección encontrarás recursos adicionales para profundizar en el tema de arquitectura de aplicaciones móviles.</p>
                 
-                <h3>Internet de las Cosas (IoT)</h3>
-                <p>Conectar aplicaciones móviles con dispositivos IoT:</p>
-                <ul>
-                    <li>Comunicación mediante Bluetooth Low Energy, WiFi directo, etc.</li>
-                    <li>Manejo de conexiones intermitentes y dispositivos con recursos limitados</li>
-                    <li>Seguridad en la comunicación dispositivo-móvil-nube</li>
-                </ul>
-                
-                <h3>Realidad Aumentada (AR)</h3>
-                <p>Desafíos específicos de aplicaciones con AR:</p>
-                <ul>
-                    <li>Procesamiento intensivo de imágenes y sensores en tiempo real</li>
-                    <li>Integración con frameworks AR (ARKit, ARCore)</li>
-                    <li>Sincronización de contenido virtual con el mundo real</li>
-                    <li>Optimización de rendimiento para evitar calor y consumo excesivo de batería</li>
-                </ul>
-                
-                <h3>5G y Edge Computing</h3>
-                <p>Nuevas oportunidades y desafíos con estas tecnologías:</p>
-                <ul>
-                    <li>Menor latencia permite nuevas experiencias en tiempo real</li>
-                    <li>Posibilidad de descargar más procesamiento a la nube/edge</li>
-                    <li>Nuevos patrones arquitectónicos para aprovechar estas capacidades</li>
-                </ul>
+                <div class="anexos-list">
+                    <div class="anexo-item">
+                        <div class="anexo-icon">
+                            📄
+                        </div>
+                        <div class="anexo-content">
+                            <h4>Investigación Completa sobre Arquitectura Móvil</h4>
+                            <p>Documento detallado con análisis de patrones arquitectónicos, mejores prácticas y casos de estudio.</p>
+                            <a href="https://docs.google.com/document/d/18JOr10aHFf1bYuWDJwGbJ1KWhMQm6sIJ/edit" target="_blank" class="anexo-link">Abrir en Google Drive</a>
+                        </div>
+                    </div>
+                    
+                    <div class="anexo-item">
+                        <div class="anexo-icon">
+                            📊
+                        </div>
+                        <div class="anexo-content">
+                            <h4>Referencias - Arquitecturas Escalables</h4>
+                            <p>Anexo con diagramas y explicaciones sobre cómo diseñar aplicaciones móviles escalables.</p>
+                            <a href="https://rootstack.com/es/blog/disenando-arquitecturas-escalables-recomendaciones" target="_blank" class="anexo-link">Abrir</a>
+                        </div>
+                    </div>
+                </div>
             </section>
         </main>
+    </div>
+
+    <!-- Audio Player -->
+    <div class="audio-player" style="display: none;">
+        <div class="player-controls">
+            <button class="player-btn" id="playPauseBtn">▶</button>
+        </div>
+        <div class="player-info">
+            <h4 id="trackTitle">Selecciona un podcast</h4>
+            <p id="trackDesc">Desde la sección de podcasts</p>
+        </div>
+        <div class="progress-bar" id="progressBar">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="time" id="currentTime">0:00</div>
+        <div class="time" id="duration">0:00</div>
+        <div class="volume-control">
+            <span class="volume-icon">🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.1" value="0.7">
+        </div>
     </div>
 
     <footer>
@@ -489,6 +649,115 @@
                     a.classList.add('active');
                 }
             });
+        });
+
+        // Audio Player Functionality
+        const audioPlayer = document.querySelector('.audio-player');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const trackTitle = document.getElementById('trackTitle');
+        const trackDesc = document.getElementById('trackDesc');
+        const progressBar = document.getElementById('progressBar');
+        const progress = document.getElementById('progress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const volumeSlider = document.getElementById('volumeSlider');
+        
+        const audio = new Audio();
+        let isPlaying = false;
+        
+        // Podcast items
+        const podcastItems = document.querySelectorAll('.podcast-item');
+        
+        podcastItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                podcastItems.forEach(i => i.classList.remove('active'));
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Set audio source
+                const audioFile = this.getAttribute('data-audio');
+                audio.src = audioFile;
+                
+                // Set track info
+                trackTitle.textContent = this.getAttribute('data-title');
+                trackDesc.textContent = this.getAttribute('data-desc');
+                
+                // Show audio player
+                audioPlayer.style.display = 'flex';
+                
+                // Play audio
+                playAudio();
+            });
+        });
+        
+        // Auto-load the only podcast
+        document.querySelector('.podcast-item').click();
+        
+        // Play/Pause functionality
+        playPauseBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                pauseAudio();
+            } else {
+                playAudio();
+            }
+        });
+        
+        function playAudio() {
+            audio.play();
+            isPlaying = true;
+            playPauseBtn.textContent = '❚❚';
+        }
+        
+        function pauseAudio() {
+            audio.pause();
+            isPlaying = false;
+            playPauseBtn.textContent = '▶';
+        }
+        
+        // Update progress bar
+        audio.addEventListener('timeupdate', function() {
+            const currentTime = audio.currentTime;
+            const duration = audio.duration;
+            
+            // Update progress bar width
+            const progressPercent = (currentTime / duration) * 100;
+            progress.style.width = `${progressPercent}%`;
+            
+            // Update time displays
+            currentTimeEl.textContent = formatTime(currentTime);
+            
+            if (duration) {
+                durationEl.textContent = formatTime(duration);
+            }
+        });
+        
+        // Seek functionality
+        progressBar.addEventListener('click', function(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            
+            audio.currentTime = (clickX / width) * duration;
+        });
+        
+        // Volume control
+        volumeSlider.addEventListener('input', function() {
+            audio.volume = this.value;
+        });
+        
+        // Format time (seconds to MM:SS)
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        // When audio ends
+        audio.addEventListener('ended', function() {
+            pauseAudio();
+            audio.currentTime = 0;
         });
     </script>
 </body>
